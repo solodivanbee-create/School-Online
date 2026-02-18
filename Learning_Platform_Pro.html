@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍅 Платформа Знаний - Помидорное приключение</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 90vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .header-left h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-left p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            font-size: 1em;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .stat-value {
+            font-weight: bold;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .user-info {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-nav:hover {
+            background: white;
+            color: #f5576c;
+        }
+
+        .btn-nav.active {
+            background: white;
+            color: #f5576c;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #f5576c;
+        }
+
+        main {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: #f0f0f0;
+            color: #333;
+            border: none;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        /* Личный кабинет */
+        .profile-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .character-section {
+            text-align: center;
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .character-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        #character-canvas {
+            background: white;
+            border-radius: 10px;
+            border: 3px solid #333;
+            margin: 0 auto;
+        }
+
+        .outfit-panel {
+            margin-top: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .outfit-panel h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .outfit-items {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .outfit-item {
+            padding: 8px 12px;
+            background: #f0f0f0;
+            border-radius: 6px;
+            font-size: 0.9em;
+            color: #333;
+        }
+
+        .stats-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .stats-panel h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        /* Магазин */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .shop-item {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .shop-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .shop-item h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .shop-item .preview {
+            font-size: 3em;
+            margin: 15px 0;
+        }
+
+        .shop-item .price {
+            font-weight: bold;
+            color: #e74c3c;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .shop-item .btn-buy {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .shop-item .btn-buy:hover {
+            transform: scale(1.05);
+        }
+
+        .shop-item .btn-buy:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .shop-item .owned {
+            background: #2ecc71;
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        /* Квесты */
+        .mode-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .mode-btn {
+            padding: 20px;
+            border: 3px solid #ddd;
+            background: white;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            color: #333;
+        }
+
+        .mode-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-color: #f5576c;
+        }
+
+        .quests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .quest-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quest-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .quest-card .num {
+            font-size: 2.5em;
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            opacity: 0.2;
+        }
+
+        .quest-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .quest-card p {
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .quest-reward {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+        }
+
+        .quest-title {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .quest-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 1.1em;
+        }
+
+        .task-item {
+            background: #f5f5f5;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .task-item input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .task-item label {
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .progress-bar {
+            background: #ddd;
+            height: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #84fab0 0%, #8fd3f4 100%);
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            font-weight: bold;
+            transition: width 0.3s;
+        }
+
+        .completion-message {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            border-radius: 15px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        .completion-message.active {
+            display: block;
+            animation: bounce 0.5s;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .completion-message h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.8em;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: #ddd;
+            color: #333;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: #ccc;
+        }
+
+        /* Настройки */
+        .settings-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .setting-item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .setting-item h4 {
+            color: #667eea;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+        }
+
+        .setting-item p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .setting-input {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+        }
+
+        .setting-input input,
+        .setting-input select {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        .setting-input input:focus,
+        .setting-input select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-group label {
+            cursor: pointer;
+            font-size: 1.05em;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .auth-modal {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-modal.hidden {
+            display: none;
+        }
+
+        .auth-container {
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .auth-container h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .form-group label {
+            color: #333;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .form-group select,
+        .form-group input {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border 0.3s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .auth-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-mode {
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.95em;
+        }
+
+        .toggle-mode a {
+            color: #667eea;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .coming-soon {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            font-size: 1.5em;
+            color: #333;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1>🍅 Платформа Знаний</h1>
+                <p>Помидорное приключение в мире знаний!</p>
+                <div class="stats">
+                    <div class="stat">
+                        <span>🍅</span>
+                        <span>Помидоров:</span>
+                        <span class="stat-value" id="tomato-count">0</span>
+                    </div>
+                    <div class="stat">
+                        <span>⭐</span>
+                        <span>Уровень:</span>
+                        <span class="stat-value" id="level-count">1</span>
+                    </div>
+                    <div class="stat">
+                        <span>✅</span>
+                        <span>Выполнено:</span>
+                        <span class="stat-value" id="completed-count">0/25</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span>👤</span>
+                    <span id="user-display">Гость</span>
+                </div>
+                <button class="btn-nav" id="profile-tab-btn" onclick="switchSection('profile')">👨‍💻 Профиль</button>
+                <button class="btn-nav" id="quests-tab-btn" onclick="switchSection('quests')">🎯 Квесты</button>
+                <button class="btn-nav" id="shop-tab-btn" onclick="switchSection('shop')">🛍️ Магазин</button>
+                <button class="btn-nav" id="settings-tab-btn" onclick="switchSection('settings')">⚙️ Настройки</button>
+                <button class="logout-btn" id="logout-btn" style="display: none;" onclick="logout()">Выход</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- ПРОФИЛЬ -->
+            <section class="section" id="profile-section">
+                <div class="profile-container">
+                    <div class="character-section">
+                        <h3>🧑 Твой персонаж</h3>
+                        <canvas id="character-canvas" width="250" height="350"></canvas>
+                        <div class="outfit-panel">
+                            <h4>Текущая одежда:</h4>
+                            <div class="outfit-items">
+                                <div class="outfit-item" id="outfit-top">👕 Футболка</div>
+                                <div class="outfit-item" id="outfit-bottom">👖 Штаны</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stats-panel">
+                        <h3>📊 Статистика</h3>
+                        <div class="stat-row">
+                            <span>Имя:</span>
+                            <span id="stat-name">Гость</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Уровень:</span>
+                            <span id="stat-level">1</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Опыт:</span>
+                            <span id="stat-xp">0/100</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Помидоры:</span>
+                            <span id="stat-tomatoes">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Квестов выполнено:</span>
+                            <span id="stat-quests">0</span>
+                        </div>
+                        <div class="stat-row">
+                            <span>Серия (дни подряд):</span>
+                            <span id="stat-streak">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- КВЕСТЫ -->
+            <section class="section" id="quests-section">
+                <div class="tabs">
+                    <button class="tab-btn active" data-mode="easy">🌱 Легкие</button>
+                    <button class="tab-btn" data-mode="medium">🔥 Средние</button>
+                    <button class="tab-btn" data-mode="hard">💎 Сложные</button>
+                </div>
+
+                <div id="quests-container" class="quests-grid">
+                    <!-- Квесты будут добавлены здесь -->
+                </div>
+            </section>
+
+            <!-- МАГАЗИН -->
+            <section class="section" id="shop-section">
+                <h2>🛍️ Магазин одежды</h2>
+                <p style="color: #666; margin-bottom: 20px;">Потрать помидоры и оденься со вкусом!</p>
+                <div class="shop-grid" id="shop-grid">
+                    <!-- Товары будут добавлены здесь -->
+                </div>
+            </section>
+
+            <!-- НАСТРОЙКИ -->
+            <section class="section" id="settings-section">
+                <h2>⚙️ Настройки</h2>
+                <div class="settings-container">
+                    <div class="setting-item">
+                        <h4>👨‍👩‍👧 Родительский контроль</h4>
+                        <p>Включите родительский контроль и привяжите email родителя для получения отчётов об активности.</p>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="parental-control-check" onchange="openParentalPinModal()">
+                            <label for="parental-control-check">Включить родительский контроль</label>
+                        </div>
+                        <div class="setting-input" id="parental-control-panel" style="display: none;">
+                            <label>📧 Email родителя:</label>
+                            <input type="email" id="parental-email" placeholder="родитель@gmail.com">
+                            <button class="btn-primary" onclick="saveParentalEmail()">Сохранить Email</button>
+                            <hr style="margin: 15px 0; border: none; border-top: 1px solid #ddd;">
+                            
+                            <h5 style="margin-top: 15px; color: #333;">⏱️ Ограничение времени</h5>
+                            <label>Макс. часов в день (0 = без лимита):</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="number" id="daily-time-limit" min="0" max="24" placeholder="часов" style="flex: 1; padding: 10px; border: 2px solid #ddd; border-radius: 8px;">
+                                <button class="btn-primary" onclick="saveTimeLimitSettings()" style="padding: 10px 20px;">Сохранить</button>
+                            </div>
+                            
+                            <h5 style="margin-top: 15px; color: #333;">💰 Ограничение трат</h5>
+                            <label>Макс. помидоров в день (0 = без лимита):</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="number" id="daily-tomato-limit" min="0" max="999" placeholder="помидоров" style="flex: 1; padding: 10px; border: 2px solid #ddd; border-radius: 8px;">
+                                <button class="btn-primary" onclick="saveMoneyLimitSettings()" style="padding: 10px 20px;">Сохранить</button>
+                            </div>
+                            
+                            <h5 style="margin-top: 15px; color: #333;">🎮 Ограничение квестов</h5>
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="block-hard-quests" onchange="saveQuestLimitSettings()">
+                                <label for="block-hard-quests">Заблокировать сложный режим квестов</label>
+                            </div>
+                            
+                            <hr style="margin: 15px 0; border: none; border-top: 1px solid #ddd;">
+                            <p style="color: #667eea; font-weight: bold;">✅ Родительский контроль включен!</p>
+                            <p style="color: #666; font-size: 0.9em;">PIN код: <strong id="display-pin">****</strong></p>
+                            <button class="btn-primary" onclick="sendTestEmailMessage()" style="margin-top: 10px;">📧 Отправить тестовое письмо</button>
+                            <button class="btn-primary" onclick="showParentalHistory()" style="margin-top: 10px;">📊 История активности</button>
+                            <button class="btn-secondary" onclick="disableParentalControl()" style="margin-top: 10px;">Отключить контроль</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <h4>🎨 Дизайн</h4>
+                        <p>Выберите тему оформления.</p>
+                        <select onclick="changeSetting('theme', this.value)" id="theme-select" style="padding: 12px; border: 2px solid #ddd; border-radius: 8px;">
+                            <option value="light">☀️ Светлая</option>
+                            <option value="dark">🌙 Тёмная</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <h4>🔔 Уведомления</h4>
+                        <p>Получайте уведомления о важных событиях.</p>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="notifications-check" checked onchange="changeSetting('notifications', this.checked)">
+                            <label for="notifications-check">Включить уведомления</label>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <h4>📊 О приложении</h4>
+                        <p>Версия: 2.0 Pro</p>
+                        <p>Разработано с ❤️ для обучения детей</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модальное окно регистрации -->
+    <div id="auth-modal" class="auth-modal">
+        <div class="auth-container">
+            <h2 id="auth-title">Регистрация</h2>
+            <div class="auth-form" id="auth-form">
+                <div class="form-group">
+                    <label for="firstname">Выбери своё имя:</label>
+                    <select id="firstname">
+                        <option value="">-- Выбери имя --</option>
+                        <option value="Ваня">Ваня</option>
+                        <option value="Данил">Данил</option>
+                        <option value="Костя">Костя</option>
+                        <option value="Тимофей">Тимофей</option>
+                        <option value="Кирилл">Кирилл</option>
+                        <option value="Стёпа">Стёпа</option>
+                        <option value="Ангелина">Ангелина</option>
+                        <option value="Даня">Даня</option>
+                        <option value="Лера">Лера</option>
+                        <option value="Маша">Маша</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="lastname">Выбери свою фамилию:</label>
+                    <select id="lastname">
+                        <option value="">-- Выбери фамилию --</option>
+                        <option value="Иванов">Иванов</option>
+                        <option value="Петров">Петров</option>
+                        <option value="Сидоров">Сидоров</option>
+                        <option value="Кузнецов">Кузнецов</option>
+                        <option value="Смирнов">Смирнов</option>
+                        <option value="Соколов">Соколов</option>
+                        <option value="Волков">Волков</option>
+                        <option value="Морозов">Морозов</option>
+                        <option value="Павлов">Павлов</option>
+                        <option value="Лебедев">Лебедев</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль:</label>
+                    <input type="password" id="password" placeholder="Придумай пароль">
+                </div>
+                <div class="form-group" id="confirm-password-group">
+                    <label for="confirm-password">Повтори пароль:</label>
+                    <input type="password" id="confirm-password" placeholder="Повтори пароль">
+                </div>
+            </div>
+            <div class="auth-buttons">
+                <button class="auth-btn" onclick="submitAuth()">Продолжить</button>
+            </div>
+            <div class="toggle-mode">
+                <span id="auth-toggle-text"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для PIN кода родительского контроля -->
+    <div id="parental-pin-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <h2 style="color: #667eea; margin-bottom: 20px; text-align: center;">🔐 Установи защитный код</h2>
+            <p style="color: #666; text-align: center; margin-bottom: 20px;">Придумай 4-значный код для включения родительского контроля</p>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <input type="text" id="parental-pin-input" placeholder="Введи код (например: 1234)" style="padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1.2em; width: 100%; text-align: center; letter-spacing: 5px;">
+            </div>
+            <div class="button-group">
+                <button class="btn-primary" onclick="confirmParentalPin()">OK</button>
+                <button class="btn-secondary" onclick="cancelParentalPin()">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для ввода PIN кода перед доступом -->
+    <div id="parental-verify-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <h2 style="color: #667eea; margin-bottom: 20px; text-align: center;">🔐 Введи защитный код</h2>
+            <p style="color: #666; text-align: center; margin-bottom: 20px;">Введи код родительского контроля</p>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <input type="text" id="parental-verify-input" placeholder="Код" style="padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1.2em; width: 100%; text-align: center; letter-spacing: 5px;" maxlength="4">
+            </div>
+            <div class="button-group">
+                <button class="btn-primary" onclick="verifyParentalPin()">Проверить</button>
+                <button class="btn-secondary" onclick="document.getElementById('parental-verify-modal').classList.remove('active')">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для истории активности -->
+    <div id="history-modal" class="modal">
+        <div class="modal-content" style="max-width: 800px; max-height: 600px;">
+            <button class="modal-close" onclick="closeHistoryModal()">✕</button>
+            <h2 style="color: #333; margin-bottom: 10px;">📊 История активности ребёнка</h2>
+            <p style="color: #999; margin-bottom: 15px; font-size: 0.9em;">Последние 100 событий</p>
+            
+            <div style="margin-bottom: 15px; display: flex; gap: 10px;">
+                <select id="history-filter" style="padding: 10px; border: 2px solid #ddd; border-radius: 8px; flex: 1;">
+                    <option value="">📋 Все события</option>
+                    <option value="quest">🎮 Выполнены квесты</option>
+                    <option value="shop">🛍️ Покупки</option>
+                    <option value="outfit">👕 Смена одежды</option>
+                </select>
+                <button class="btn-primary" onclick="filterHistory()">Фильтр</button>
+            </div>
+            
+            <div id="history-list" style="max-height: 400px; overflow-y: auto; border: 1px solid #eee; border-radius: 8px; padding: 10px;">
+                <!-- История будет добавлена здесь -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для квеста -->
+    <div id="quest-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeQuestModal()">✕</button>
+            <h2 class="quest-title" id="quest-modal-title"></h2>
+            <p class="quest-description" id="quest-modal-description"></p>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill">0%</div>
+            </div>
+
+            <div id="task-list"></div>
+
+            <div class="completion-message" id="completion-message">
+                <h2>🎉 Квест выполнен!</h2>
+                <p>+10 🍅 помидоров получено!</p>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-primary" onclick="submitQuest()">Отправить ответы</button>
+                <button class="btn-secondary" onclick="closeQuestModal()">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Данные квестов
+        const quests = {
+            easy: [
+                { id: 1, title: "Таблица умножения на 2", description: "Помоги найти правильные ответы на примеры умножения на 2!", tasks: [{ type: "multiple-choice", question: "2 × 3 = ?", options: ["5", "6", "7"], correct: 1 }, { type: "multiple-choice", question: "2 × 5 = ?", options: ["10", "12", "8"], correct: 0 }, { type: "multiple-choice", question: "2 × 8 = ?", options: ["14", "18", "16"], correct: 2 }] },
+                { id: 2, title: "Буквы и слова", description: "Выбери правильное написание слова!", tasks: [{ type: "multiple-choice", question: "Как правильно пишется?", options: ["Кошка", "Косшка", "Кошша"], correct: 0 }, { type: "multiple-choice", question: "Как правильно пишется?", options: ["Собока", "Собака", "Сабака"], correct: 1 }, { type: "multiple-choice", question: "Как правильно пишется?", options: ["Цветок", "Цвиток", "Сцветок"], correct: 0 }] },
+                { id: 3, title: "Простая математика", description: "Реши простые примеры на сложение!", tasks: [{ type: "multiple-choice", question: "5 + 3 = ?", options: ["7", "8", "9"], correct: 1 }, { type: "multiple-choice", question: "10 + 5 = ?", options: ["16", "14", "15"], correct: 2 }, { type: "multiple-choice", question: "7 + 6 = ?", options: ["13", "14", "12"], correct: 0 }] },
+                { id: 4, title: "Цвета и формы", description: "Знаешь ли ты цвета и геометрические фигуры?", tasks: [{ type: "multiple-choice", question: "Сколько углов у квадрата?", options: ["3", "4", "5"], correct: 1 }, { type: "multiple-choice", question: "Какой цвет смешивает синий и жёлтый?", options: ["Зелёный", "Красный", "Оранжевый"], correct: 0 }, { type: "multiple-choice", question: "Сколько сторон у треугольника?", options: ["2", "3", "4"], correct: 1 }] },
+                { id: 5, title: "Животные мира", description: "Проверим, как хорошо ты знаешь животных!", tasks: [{ type: "multiple-choice", question: "Где живёт пингвин?", options: ["В Африке", "В Арктике", "В Антарктиде"], correct: 2 }, { type: "multiple-choice", question: "Какое животное самое быстрое?", options: ["Лев", "Гепард", "Лошадь"], correct: 1 }, { type: "multiple-choice", question: "Сколько хвостов у лиса?", options: ["1", "2", "3"], correct: 0 }] }
+            ],
+            medium: [
+                { id: 6, title: "Таблица умножения на 7", description: "Более сложные примеры на умножение!", tasks: [{ type: "multiple-choice", question: "7 × 6 = ?", options: ["40", "42", "44"], correct: 1 }, { type: "multiple-choice", question: "7 × 9 = ?", options: ["61", "62", "63"], correct: 2 }, { type: "multiple-choice", question: "7 × 8 = ?", options: ["54", "56", "58"], correct: 1 }] },
+                { id: 7, title: "История и география", description: "Знаешь ли ты географию и историю?", tasks: [{ type: "multiple-choice", question: "Столица России?", options: ["Москва", "Санкт-Петербург", "Казань"], correct: 0 }, { type: "multiple-choice", question: "Какой материк самый большой?", options: ["Европа", "Азия", "Африка"], correct: 1 }, { type: "multiple-choice", question: "Сколько материков?", options: ["5", "6", "7"], correct: 2 }] },
+                { id: 8, title: "Вычитание и деление", description: "Реши примеры на вычитание и деление!", tasks: [{ type: "multiple-choice", question: "20 - 7 = ?", options: ["12", "13", "14"], correct: 1 }, { type: "multiple-choice", question: "30 ÷ 5 = ?", options: ["5", "6", "7"], correct: 0 }, { type: "multiple-choice", question: "25 - 8 = ?", options: ["16", "17", "18"], correct: 1 }] },
+                { id: 9, title: "Составные слова", description: "Найди правильное составное слово!", tasks: [{ type: "multiple-choice", question: "Выбери правильное слово", options: ["Красностей", "Краснота", "Красноля"], correct: 1 }, { type: "multiple-choice", question: "Как написать множественное число?", options: ["Кишки", "Кишечки", "Кишечнии"], correct: 0 }, { type: "multiple-choice", question: "Выбери правильное слово", options: ["Усыпание", "Ассыпание", "Рассыпание"], correct: 2 }] },
+                { id: 10, title: "Окружающий мир", description: "Проверим твои знания об окружающем мире!", tasks: [{ type: "multiple-choice", question: "Как ты называешься?", options: ["Умный ученик", "Прилежный студент", "Отличный школьник"], correct: 0 }, { type: "multiple-choice", question: "Из чего растёт трава?", options: ["Из земли", "Из воды", "Из воздуха"], correct: 0 }, { type: "multiple-choice", question: "Когда светит солнце?", options: ["Ночью", "Днём", "Вечером"], correct: 1 }] },
+                { id: 11, title: "Планеты Солнечной системы", description: "Проверь свои знания о космосе!", tasks: [{ type: "multiple-choice", question: "Сколько планет в Солнечной системе?", options: ["7", "8", "9"], correct: 1 }, { type: "multiple-choice", question: "Какая планета самая большая?", options: ["Сатурн", "Юпитер", "Нептун"], correct: 1 }, { type: "multiple-choice", question: "Какая планета ближайшая к Солнцу?", options: ["Венера", "Меркурий", "Марс"], correct: 1 }] },
+                { id: 12, title: "Времена года", description: "Знаешь ли ты времена года?", tasks: [{ type: "multiple-choice", question: "Сколько месяцев в году?", options: ["10", "12", "14"], correct: 1 }, { type: "multiple-choice", question: "Какой месяц первый в году?", options: ["Февраль", "Январь", "Март"], correct: 1 }, { type: "multiple-choice", question: "В какое время года идут листопады?", options: ["Летом", "Осенью", "Зимой"], correct: 1 }] },
+                { id: 13, title: "Фрукты и овощи", description: "Знаешь ли ты, что где растёт?", tasks: [{ type: "multiple-choice", question: "Помидор это...", options: ["Овощ", "Фрукт", "Ягода"], correct: 1 }, { type: "multiple-choice", question: "Где растёт картофель?", options: ["На дереве", "В земле", "На кустике"], correct: 1 }, { type: "multiple-choice", question: "Какой овощ оранжевый?", options: ["Морковь", "Свекла", "Капуста"], correct: 0 }] },
+                { id: 14, title: "Буквы алфавита", description: "Проверим знание русского алфавита!", tasks: [{ type: "multiple-choice", question: "На каком месте буква 'М'?", options: ["12-е", "13-е", "14-е"], correct: 1 }, { type: "multiple-choice", question: "Сколько гласных букв в русском языке?", options: ["8", "10", "6"], correct: 2 }, { type: "multiple-choice", question: "С какой буквы начинается алфавит?", options: ["Б", "А", "В"], correct: 1 }] },
+                { id: 15, title: "Спорт и здоровье", description: "Что ты знаешь о спорте?", tasks: [{ type: "multiple-choice", question: "Сколько игроков в футбольной команде на поле?", options: ["10", "11", "12"], correct: 1 }, { type: "multiple-choice", question: "На скольких колёсах велосипед?", options: ["1", "2", "3"], correct: 1 }, { type: "multiple-choice", question: "Сколько периодов в хоккейном матче?", options: ["2", "3", "4"], correct: 1 }] }
+            ],
+            hard: [
+                { id: 16, title: "Квадратные уравнения", description: "Продвинутая математика!", tasks: [{ type: "multiple-choice", question: "Что такое дискриминант?", options: ["Выражение b²-4ac", "Корень квадратный", "Число π"], correct: 0 }, { type: "multiple-choice", question: "Сколько корней у уравнения x²=4?", options: ["1", "2", "3"], correct: 1 }, { type: "multiple-choice", question: "x² + 2x + 1 = ?", options: ["(x+1)²", "(x-1)²", "(x+2)²"], correct: 0 }] },
+                { id: 17, title: "Исторические события", description: "Знаешь ли ты историю?", tasks: [{ type: "multiple-choice", question: "В каком году была Куликовская битва?", options: ["1380", "1480", "1280"], correct: 0 }, { type: "multiple-choice", question: "Кто был первым русским царём?", options: ["Иван IV", "Пётр I", "Екатерина II"], correct: 0 }, { type: "multiple-choice", question: "В каком году упал СССР?", options: ["1989", "1991", "1993"], correct: 1 }] },
+                { id: 18, title: "Элементы таблицы Менделеева", description: "Химия для умных!", tasks: [{ type: "multiple-choice", question: "Какой элемент обозначается Au?", options: ["Алюминий", "Золото", "Серебро"], correct: 1 }, { type: "multiple-choice", question: "Сколько протонов у кислорода?", options: ["6", "8", "10"], correct: 1 }, { type: "multiple-choice", question: "Что такое молекула?", options: ["Атом", "Группа атомов", "Электрон"], correct: 1 }] },
+                { id: 19, title: "Литература", description: "Знаешь ли ты классику?", tasks: [{ type: "multiple-choice", question: "Кто написал 'Войну и мир'?", options: ["Достоевский", "Толстой", "Пушкин"], correct: 1 }, { type: "multiple-choice", question: "'Евгений Онегин' - это...", options: ["Роман", "Поэма", "Повесть"], correct: 1 }, { type: "multiple-choice", question: "Кто написал 'Преступление и наказание'?", options: ["Толстой", "Достоевский", "Чехов"], correct: 1 }] },
+                { id: 20, title: "Биология", description: "Живой мир вокруг нас!", tasks: [{ type: "multiple-choice", question: "Сколько костей у взрослого человека?", options: ["200", "206", "212"], correct: 1 }, { type: "multiple-choice", question: "Какой орган качает кровь?", options: ["Лёгкие", "Сердце", "Печень"], correct: 1 }, { type: "multiple-choice", question: "Сколько хромосом у человека?", options: ["44", "46", "48"], correct: 1 }] },
+                { id: 21, title: "География высокого уровня", description: "Проверка продвинутых знаний!", tasks: [{ type: "multiple-choice", question: "Какой город столица Австралии?", options: ["Сидней", "Канберра", "Мельбурн"], correct: 1 }, { type: "multiple-choice", question: "На скольких континентах живут люди?", options: ["5", "6", "7"], correct: 2 }, { type: "multiple-choice", question: "Какое самое глубокое озеро?", options: ["Каспий", "Байкал", "Танганьика"], correct: 1 }] },
+                { id: 22, title: "Физика", description: "Законы природы!", tasks: [{ type: "multiple-choice", question: "Кто открыл закон всемирного тяготения?", options: ["Галилей", "Ньютон", "Эйнштейн"], correct: 1 }, { type: "multiple-choice", question: "Скорость света примерно...", options: ["300 км/с", "300000 км/с", "3000 км/с"], correct: 1 }, { type: "multiple-choice", question: "Что такое сила?", options: ["Масса", "Ускорение", "Масса × Ускорение"], correct: 2 }] },
+                { id: 23, title: "Компьютеры и IT", description: "Цифровой мир!", tasks: [{ type: "multiple-choice", question: "Что означает HTML?", options: ["Язык разметки", "Язык программирования", "Оба варианта"], correct: 0 }, { type: "multiple-choice", question: "Что такое байт?", options: ["8 бит", "1024 бита", "16 бит"], correct: 0 }, { type: "multiple-choice", question: "Кто создал World Wide Web?", options: ["Иван Петров", "Тим Бернерс-Ли", "Билл Гейтс"], correct: 1 }] },
+                { id: 24, title: "Философия и логика", description: "Размышления о жизни!", tasks: [{ type: "multiple-choice", question: "Кто был учителем Аристотеля?", options: ["Платон", "Сократ", "Фалес"], correct: 0 }, { type: "multiple-choice", question: "Логическое умозаключение - это...", options: ["Спор", "Вывод", "Вопрос"], correct: 1 }, { type: "multiple-choice", question: "Что такое софизм?", options: ["Мудрость", "Ложное рассуждение", "Вопрос"], correct: 1 }] },
+                { id: 25, title: "Экология", description: "Защита нашей планеты!", tasks: [{ type: "multiple-choice", question: "Какой газ вредит озоновому слою?", options: ["CO2", "CFC", "N2O"], correct: 1 }, { type: "multiple-choice", question: "Какой источник энергии самый экологичный?", options: ["Уголь", "Солнце", "Нефть"], correct: 1 }, { type: "multiple-choice", question: "Сколько процентов земли покрыто лесом?", options: ["20%", "30%", "40%"], correct: 1 }] }
+            ]
+        };
+
+        // Товары в магазине
+        const shopItems = [
+            { id: 1, name: "Красная футболка", type: "top", price: 20, emoji: "🔴", ownedByDefault: false },
+            { id: 2, name: "Синяя футболка", type: "top", price: 20, emoji: "🔵", ownedByDefault: false },
+            { id: 3, name: "Жёлтая рубашка", type: "top", price: 25, emoji: "🟡", ownedByDefault: false },
+            { id: 4, name: "Фиолетовая толстовка", type: "top", price: 30, emoji: "🟣", ownedByDefault: false },
+            { id: 5, name: "Зелёные штаны", type: "bottom", price: 20, emoji: "💚", ownedByDefault: false },
+            { id: 6, name: "Чёрные джинсы", type: "bottom", price: 25, emoji: "🖤", ownedByDefault: false },
+            { id: 7, name: "Оранжевые шорты", type: "bottom", price: 15, emoji: "🧡", ownedByDefault: false },
+            { id: 8, name: "Спортивный костюм", type: "bottom", price: 35, emoji: "⚽", ownedByDefault: false }
+        ];
+
+        let currentMode = "easy";
+        let currentQuestId = null;
+        let completedQuests = new Set();
+        let tomatoCount = 0;
+        let currentUser = null;
+        let isLoginMode = false;
+        let ownedItems = new Set();
+        let currentOutfit = { top: null, bottom: null };
+        let parentalControlEnabled = false;
+        let parentalEmail = null;
+        let parentalPin = null;
+        let parentalPinTemp = null;
+        const APP_VERSION = "2.1"; // Для сброса старых данных
+        
+        // Ограничения родительского контроля
+        let dailyTimeLimit = 0; // часов (0 = без лимита)
+        let dailyTomatoLimit = 0; // помидоров (0 = без лимита)
+        let blockHardQuests = false; // блокировка сложного режима
+        let sessionStartTime = Date.now(); // время начала сессии
+        let todayTomatoSpent = 0; // потрачено помидоров сегодня
+        let activityLog = []; // локальная история активности
+
+        // Функции управления секциями
+        function switchSection(sectionName) {
+            // Скрыть все секции
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.btn-nav').forEach(b => b.classList.remove('active'));
+
+            // Показать нужную секцию
+            document.getElementById(sectionName + '-section').classList.add('active');
+            document.getElementById(sectionName + '-tab-btn').classList.add('active');
+
+            if (sectionName === 'profile') {
+                drawCharacter();
+            } else if (sectionName === 'quests') {
+                displayQuests();
+            } else if (sectionName === 'shop') {
+                displayShop();
+            }
+        }
+
+        // Рисование персонажа на canvas
+        function drawCharacter() {
+            const canvas = document.getElementById('character-canvas');
+            if (!canvas || !canvas.getContext) return;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#f9d5e5';
+            
+            // Голова
+            ctx.beginPath();
+            ctx.arc(125, 60, 30, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            
+            // Глаза
+            ctx.fillStyle = 'black';
+            ctx.beginPath();
+            ctx.arc(115, 55, 4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(135, 55, 4, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Улыбка
+            ctx.strokeStyle = 'black';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(125, 65, 8, 0, Math.PI);
+            ctx.stroke();
+            
+            // Тело (футболка)
+            ctx.fillStyle = currentOutfit.top || '#fff';
+            ctx.fillRect(100, 95, 50, 40);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(100, 95, 50, 40);
+            
+            // Руки
+            ctx.fillStyle = '#f9d5e5';
+            ctx.fillRect(85, 100, 15, 50);
+            ctx.fillRect(150, 100, 15, 50);
+            
+            // Штаны
+            ctx.fillStyle = currentOutfit.bottom || '#000';
+            ctx.fillRect(100, 135, 20, 60);
+            ctx.fillRect(130, 135, 20, 60);
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(100, 135, 20, 60);
+            ctx.strokeRect(130, 135, 20, 60);
+            
+            // Ботинки
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(95, 195, 30, 15);
+            ctx.fillRect(125, 195, 30, 15);
+        }
+
+        // Магазин
+        function displayShop() {
+            const shopGrid = document.getElementById('shop-grid');
+            shopGrid.innerHTML = shopItems.map(item => {
+                const isOwned = ownedItems.has(item.id);
+                return `
+                    <div class="shop-item">
+                        <h4>${item.name}</h4>
+                        <div class="preview">${item.emoji}</div>
+                        ${!isOwned ? `
+                            <div class="price">🍅 ${item.price}</div>
+                            <button class="btn-buy" onclick="buyItem(${item.id})" ${tomatoCount < item.price ? 'disabled' : ''}>Купить</button>
+                        ` : `
+                            <div class="owned">✅ У тебя есть!</div>
+                            <button class="btn-buy" onclick="equipItem(${item.id})" style="background: #667eea;">Надеть</button>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function buyItem(itemId) {
+            const item = shopItems.find(i => i.id === itemId);
+            if (!item) return;
+            
+            // Проверка лимита помидоров
+            if (checkTomatoLimitExceeded(item.price)) {
+                alert(`❌ Превышен дневной лимит помидоров!\n\nЛимит: ${dailyTomatoLimit} 🍅\nУже потрачено: ${todayTomatoSpent} 🍅`);
+                return;
+            }
+            
+            if (tomatoCount >= item.price) {
+                tomatoCount -= item.price;
+                todayTomatoSpent += item.price;
+                ownedItems.add(itemId);
+                saveUserData();
+                displayShop();
+                updateStats();
+                
+                // Логирование покупки
+                logActivity(
+                    `🛍️ Купил "${item.name}"`,
+                    'shop',
+                    `-${item.price} 🍅, осталось: ${tomatoCount}`
+                );
+                
+                sendEmailMessage(`🛍️ Ребёнок купил "${item.name}" за ${item.price} 🍅 помидоров!`);
+                alert(`✅ Ты купил "${item.name}"!`);
+            } else {
+                alert(`❌ Недостаточно помидоров! Нужно ${item.price}, а у тебя ${tomatoCount}`);
+            }
+        }
+
+        function equipItem(itemId) {
+            const item = shopItems.find(i => i.id === itemId);
+            if (item.type === 'top') {
+                currentOutfit.top = getColorForItem(item.id);
+            } else if (item.type === 'bottom') {
+                currentOutfit.bottom = getColorForItem(item.id);
+            }
+            saveUserData();
+            updateOutfitDisplay();
+            drawCharacter();
+        }
+
+        function getColorForItem(itemId) {
+            const colors = {
+                1: '#ff0000', 2: '#0000ff', 3: '#ffff00', 4: '#800080',
+                5: '#00ff00', 6: '#000000', 7: '#ff8800', 8: '#553399'
+            };
+            return colors[itemId] || '#ffffff';
+        }
+
+        function updateOutfitDisplay() {
+            const topItems = shopItems.filter(i => i.type === 'top' && ownedItems.has(i.id));
+            const bottomItems = shopItems.filter(i => i.type === 'bottom' && ownedItems.has(i.id));
+            
+            const currentTopItem = shopItems.find(i => i.type === 'top' && currentOutfit.top && getColorForItem(i.id) === currentOutfit.top);
+            const currentBottomItem = shopItems.find(i => i.type === 'bottom' && currentOutfit.bottom && getColorForItem(i.id) === currentOutfit.bottom);
+            
+            document.getElementById('outfit-top').textContent = '👕 ' + (currentTopItem?.name || 'Белая футболка');
+            document.getElementById('outfit-bottom').textContent = '👖 ' + (currentBottomItem?.name || 'Чёрные штаны');
+        }
+
+        // Система квестов
+        function displayQuests() {
+            const container = document.getElementById('quests-container');
+            const tabs = document.querySelectorAll('.tab-btn');
+            
+            tabs.forEach(tab => {
+                tab.onclick = () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    currentMode = tab.dataset.mode;
+                    displayQuestsByMode();
+                };
+            });
+            
+            displayQuestsByMode();
+        }
+
+        function displayQuestsByMode() {
+            const container = document.getElementById('quests-container');
+            
+            // Проверка блокировки сложного режима
+            if (blockHardQuests && currentMode === 'hard') {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: #999;">
+                        <h3 style="color: #ff6b6b; margin-bottom: 20px;">🔒 Сложный режим заблокирован</h3>
+                        <p>Родитель отключил доступ к квестам сложного уровня</p>
+                        <p style="font-size: 0.9em; margin-top: 10px;">Попробуй квесты других уровней!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const questList = quests[currentMode];
+            
+            container.innerHTML = questList.map(quest => {
+                const isCompleted = completedQuests.has(quest.id);
+                return `
+                    <div class="quest-card" onclick="openQuestModal(${quest.id})" style="${isCompleted ? 'opacity: 0.7; border: 3px solid gold;' : ''}">
+                        <div class="num">${quest.id}</div>
+                        <h3>${isCompleted ? '✅' : ''} ${quest.title}</h3>
+                        <p>${quest.description}</p>
+                        <div class="quest-reward">
+                            <span>🍅</span>
+                            <span>${isCompleted ? 'Выполнено!' : '10 помидоров'}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openQuestModal(questId) {
+            currentQuestId = questId;
+            const quest = Object.values(quests).flat().find(q => q.id === questId);
+            
+            if (!quest) return;
+            
+            document.getElementById('quest-modal-title').textContent = quest.title;
+            document.getElementById('quest-modal-description').textContent = quest.description;
+            
+            const taskList = document.getElementById('task-list');
+            taskList.innerHTML = quest.tasks.map((task, idx) => {
+                if (task.type === 'multiple-choice') {
+                    return `
+                        <div class="task-item">
+                            <strong>${idx + 1}. ${task.question}</strong>
+                            <div style="margin-top: 10px; margin-left: 20px;">
+                                ${task.options.map((option, optIdx) => `
+                                    <div>
+                                        <input type="radio" id="task-${idx}-${optIdx}" name="task-${idx}" value="${optIdx}">
+                                        <label for="task-${idx}-${optIdx}">${option}</label>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+            
+            document.getElementById('completion-message').classList.remove('active');
+            document.getElementById('quest-modal').classList.add('active');
+            updateProgressBar();
+        }
+
+        function closeQuestModal() {
+            document.getElementById('quest-modal').classList.remove('active');
+            currentQuestId = null;
+        }
+
+        function submitQuest() {
+            // Проверка лимита времени
+            if (checkTimeLimitExceeded()) {
+                alert(`⏰ Превышен дневной лимит времени!\n\nЛимит: ${dailyTimeLimit} часов`);
+                return;
+            }
+            
+            const quest = Object.values(quests).flat().find(q => q.id === currentQuestId);
+            let correctAnswers = 0;
+
+            quest.tasks.forEach((task, idx) => {
+                const selected = document.querySelector(`input[name="task-${idx}"]:checked`);
+                if (selected && parseInt(selected.value) === task.correct) {
+                    correctAnswers++;
+                }
+            });
+
+            if (correctAnswers === quest.tasks.length) {
+                completedQuests.add(currentQuestId);
+                tomatoCount += 10;
+                saveUserData();
+                
+                // Логирование выполнения квеста
+                logActivity(
+                    `✅ Выполнил квест "${quest.title}"`,
+                    'quest',
+                    `Получено: +10 🍅, Сложность: ${quest.difficulty || 'средняя'}`
+                );
+                
+                document.getElementById('completion-message').classList.add('active');
+                updateStats();
+                sendEmailMessage(`✅ Ребёнок выполнил квест "${quest.title}" и получил 10 помидоров! Всего: ${tomatoCount} 🍅`);
+                
+                setTimeout(() => {
+                    closeQuestModal();
+                    displayQuestsByMode();
+                }, 2000);
+            } else {
+                alert(`❌ Неправильно! Правильных ответов: ${correctAnswers} из ${quest.tasks.length}.\n\nПопробуй ещё раз!`);
+            }
+            
+            updateProgressBar();
+        }
+
+        function updateProgressBar() {
+            const quest = Object.values(quests).flat().find(q => q.id === currentQuestId);
+            if (!quest) return;
+            
+            let correctAnswers = 0;
+            quest.tasks.forEach((task, idx) => {
+                const selected = document.querySelector(`input[name="task-${idx}"]:checked`);
+                if (selected && parseInt(selected.value) === task.correct) {
+                    correctAnswers++;
+                }
+            });
+
+            const percentage = Math.round((correctAnswers / quest.tasks.length) * 100);
+            document.getElementById('progress-fill').textContent = percentage + '%';
+            document.getElementById('progress-fill').style.width = percentage + '%';
+        }
+
+        // Статистика
+        function updateStats() {
+            document.getElementById('tomato-count').textContent = tomatoCount;
+            document.getElementById('completed-count').textContent = `${completedQuests.size}/25`;
+            document.getElementById('level-count').textContent = Math.floor(tomatoCount / 50) + 1;
+            
+            document.getElementById('stat-level').textContent = Math.floor(tomatoCount / 50) + 1;
+            document.getElementById('stat-xp').textContent = `${tomatoCount % 50}/100`;
+            document.getElementById('stat-tomatoes').textContent = tomatoCount;
+            document.getElementById('stat-quests').textContent = completedQuests.size;
+        }
+
+        // Система правительского контроля
+        // PIN код для родительского контроля
+        function openParentalPinModal() {
+            if (parentalControlEnabled) {
+                // Если контроль уже включен, просим ввести PIN для отключения
+                document.getElementById('parental-verify-modal').classList.add('active');
+                document.getElementById('parental-verify-input').value = '';
+                document.getElementById('parental-verify-input').placeholder = 'Код для отключения контроля';
+                return;
+            }
+            document.getElementById('parental-pin-modal').classList.add('active');
+            document.getElementById('parental-pin-input').value = '';
+        }
+
+        function confirmParentalPin() {
+            const pin = document.getElementById('parental-pin-input').value;
+            if (!pin || pin.length < 4) {
+                alert('❌ Код должен быть минимум 4 символа!');
+                return;
+            }
+            parentalPinTemp = pin;
+            document.getElementById('parental-pin-modal').classList.remove('active');
+            document.getElementById('parental-control-check').checked = true;
+            document.getElementById('parental-control-panel').style.display = 'flex';
+            
+            parentalPin = pin;
+            parentalControlEnabled = true;
+            saveUserData();
+            
+            document.getElementById('display-pin').textContent = pin;
+            alert('✅ Родительский контроль включен!\n\nПIN код: ' + pin + '\n\nВсе действия ребёнка будут логироваться и отправляться уведомлениями.');
+        }
+
+        function cancelParentalPin() {
+            document.getElementById('parental-pin-modal').classList.remove('active');
+            document.getElementById('parental-control-check').checked = false;
+            document.getElementById('parental-control-panel').style.display = 'none';
+            parentalPinTemp = null;
+        }
+
+        function disableParentalControl() {
+            parentalControlEnabled = false;
+            parentalPin = null;
+            parentalEmail = null;
+            parentalPinTemp = null;
+            dailyTimeLimit = 0;
+            dailyTomatoLimit = 0;
+            blockHardQuests = false;
+            document.getElementById('parental-control-check').checked = false;
+            document.getElementById('parental-control-panel').style.display = 'none';
+            document.getElementById('parental-email').value = '';
+            document.getElementById('parental-verify-modal').classList.remove('active');
+            saveUserData();
+            alert('✅ Родительский контроль отключен!');
+        }
+
+        // Email интеграция для родительского контроля
+        function sendEmailMessage(messageText) {
+            if (!parentalControlEnabled || !parentalEmail) return;
+            
+            // Логируем в консоль
+            console.log('[PARENTAL LOG]', new Date().toLocaleString('ru-RU'), '-', messageText);
+            
+            // Сохраняем в localStorage для истории
+            let logs = JSON.parse(localStorage.getItem('parentalLogs') || '[]');
+            logs.push({
+                time: new Date().toLocaleString('ru-RU'),
+                user: currentUser,
+                message: messageText,
+                email: parentalEmail
+            });
+            localStorage.setItem('parentalLogs', JSON.stringify(logs.slice(-100))); // Храним последние 100
+            
+            // Используем FormSubmit.co для отправки email
+            const formData = new FormData();
+            formData.append('email', parentalEmail);
+            formData.append('subject', `📧 Отчет об активности ${currentUser}`);
+            formData.append('message', `
+🎯 ОТЧЕТ ОБ АКТИВНОСТИ РЕБЁНКА
+
+👤 Ребёнок: ${currentUser}
+📝 Действие: ${messageText}
+⏰ Время: ${new Date().toLocaleString('ru-RU')}
+
+---
+Платформа Знаний - Помидорное приключение
+            `);
+            
+            // Отправляем на email (используем бесплатный сервис FormSubmit)
+            setTimeout(() => {
+                fetch('https://formspree.io/f/mkgkvpoo', {
+                    method: 'POST',
+                    body: formData
+                }).then(response => {
+                    console.log('✅ Email отправлено на', parentalEmail);
+                }).catch(e => {
+                    console.log('📝 Email залогировано локально (сервис недоступен)', e.message);
+                });
+            }, 100);
+        }
+
+        function saveParentalEmail() {
+            const email = document.getElementById('parental-email').value.trim();
+            if (!email || !email.includes('@')) {
+                alert('❌ Пожалуйста, введи корректный email!');
+                return;
+            }
+            parentalEmail = email;
+            saveUserData();
+            alert(`✅ Email сохранён: ${email}\n\nТеперь все действия ребёнка будут отправляться на этот email!`);
+        }
+
+        function sendTestEmailMessage() {
+            if (!parentalControlEnabled || !parentalEmail) {
+                alert('❌ Родительский контроль не полностью настроен!');
+                return;
+            }
+            
+            const testMessage = `🧪 ТЕСТОВОЕ ПИСЬМО - система контроля работает!`;
+            sendEmailMessage(testMessage);
+            alert(`✅ Тестовое письмо отправлено на ${parentalEmail}!\n\nПроверьте вашу почту (может быть в спаме)`);
+        }
+
+        // ===== ФУНКЦИИ РОДИТЕЛЬСКОГО КОНТРОЛЯ =====
+        
+        function logActivity(action, type, details = '') {
+            if (!parentalControlEnabled) return;
+            
+            const now = new Date();
+            const logEntry = {
+                action: action,
+                type: type, // 'quest', 'shop', 'outfit', 'other'
+                details: details,
+                timestamp: now.toLocaleString('ru-RU'),
+                time: now.getTime()
+            };
+            
+            activityLog.unshift(logEntry); // В начало массива
+            if (activityLog.length > 100) activityLog.pop(); // Максимум 100 записей
+            
+            // Сохраняем в localStorage
+            const logs = JSON.parse(localStorage.getItem('parentalLogs') || '[]');
+            logs.unshift(logEntry);
+            if (logs.length > 100) logs.pop();
+            localStorage.setItem('parentalLogs', JSON.stringify(logs));
+        }
+        
+        function checkTimeLimitExceeded() {
+            if (!parentalControlEnabled || dailyTimeLimit === 0) return false;
+            
+            const sessionDurationMinutes = Math.floor((Date.now() - sessionStartTime) / 60000);
+            const sessionDurationHours = sessionDurationMinutes / 60;
+            return sessionDurationHours >= dailyTimeLimit;
+        }
+        
+        function checkTomatoLimitExceeded(amountToSpend) {
+            if (!parentalControlEnabled || dailyTomatoLimit === 0) return false;
+            return (todayTomatoSpent + amountToSpend) > dailyTomatoLimit;
+        }
+        
+        function saveTimeLimitSettings() {
+            const limit = parseInt(document.getElementById('daily-time-limit').value) || 0;
+            if (limit < 0 || limit > 24) {
+                alert('❌ Введи время от 0 до 24 часов!');
+                return;
+            }
+            dailyTimeLimit = limit;
+            saveUserData();
+            alert(`✅ Лимит времени установлен: ${limit === 0 ? 'без лимита' : limit + ' часов'}`);
+        }
+        
+        function saveMoneyLimitSettings() {
+            const limit = parseInt(document.getElementById('daily-tomato-limit').value) || 0;
+            if (limit < 0) {
+                alert('❌ Введи положительное число!');
+                return;
+            }
+            dailyTomatoLimit = limit;
+            saveUserData();
+            alert(`✅ Лимит помидоров установлен: ${limit === 0 ? 'без лимита' : limit + ' 🍅'}`);
+        }
+        
+        function saveQuestLimitSettings() {
+            blockHardQuests = document.getElementById('block-hard-quests').checked;
+            saveUserData();
+            alert(`✅ Блокировка сложных квестов: ${blockHardQuests ? 'Включена' : 'Отключена'}`);
+        }
+        
+        function showParentalHistory() {
+            document.getElementById('history-modal').classList.add('active');
+            displayHistory();
+        }
+        
+        function closeHistoryModal() {
+            document.getElementById('history-modal').classList.remove('active');
+        }
+        
+        function displayHistory(filterType = '') {
+            const historyList = document.getElementById('history-list');
+            const logs = activityLog.length > 0 ? activityLog : JSON.parse(localStorage.getItem('parentalLogs') || '[]');
+            
+            let filteredLogs = logs;
+            if (filterType) {
+                filteredLogs = logs.filter(log => log.type === filterType);
+            }
+            
+            if (filteredLogs.length === 0) {
+                historyList.innerHTML = '<p style="color: #999; text-align: center; padding: 20px;">📭 Нет данных</p>';
+                return;
+            }
+            
+            historyList.innerHTML = filteredLogs.map((log, index) => `
+                <div style="padding: 10px; border-bottom: 1px solid #eee; font-size: 0.95em;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong>${log.action}</strong>
+                        <span style="color: #999; font-size: 0.85em;">${log.timestamp}</span>
+                    </div>
+                    ${log.details ? `<div style="color: #666; margin-top: 5px; font-size: 0.9em;">💬 ${log.details}</div>` : ''}
+                </div>
+            `).join('');
+        }
+        
+        function filterHistory() {
+            const filterValue = document.getElementById('history-filter').value;
+            displayHistory(filterValue);
+        }
+
+        // Система авторизации
+        function toggleAuthMode() {
+            isLoginMode = !isLoginMode;
+            if (isLoginMode) {
+                document.getElementById('auth-title').textContent = 'Вход';
+                document.getElementById('auth-toggle-text').innerHTML = 'Новый пользователь? <a onclick="toggleAuthMode()" style="cursor: pointer;">Зарегистрируйся</a>';
+                document.getElementById('confirm-password-group').style.display = 'none';
+            } else {
+                document.getElementById('auth-title').textContent = 'Регистрация';
+                document.getElementById('auth-toggle-text').innerHTML = 'Уже есть аккаунт? <a onclick="toggleAuthMode()" style="cursor: pointer;">Войди</a>';
+                document.getElementById('confirm-password-group').style.display = 'flex';
+            }
+            document.getElementById('firstname').value = '';
+            document.getElementById('lastname').value = '';
+            document.getElementById('password').value = '';
+            document.getElementById('confirm-password').value = '';
+        }
+
+        function submitAuth() {
+            const firstname = document.getElementById('firstname').value;
+            const lastname = document.getElementById('lastname').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const username = firstname + ' ' + lastname;
+
+            if (!firstname) {
+                alert('❌ Пожалуйста, выбери своё имя!');
+                return;
+            }
+
+            if (!lastname) {
+                alert('❌ Пожалуйста, выбери свою фамилию!');
+                return;
+            }
+
+            if (password.length < 4) {
+                alert('❌ Пароль должен быть минимум 4 символа!');
+                return;
+            }
+
+            if (isLoginMode) {
+                const users = JSON.parse(localStorage.getItem('users') || '{}');
+                const user = users[username];
+
+                if (!user) {
+                    alert('❌ Пользователь не найден!');
+                    return;
+                }
+
+                if (user.password !== password) {
+                    alert('❌ Неправильный пароль!');
+                    return;
+                }
+
+                loginUser(username, user.data);
+            } else {
+                if (password !== confirmPassword) {
+                    alert('❌ Пароли не совпадают!');
+                    return;
+                }
+
+                const users = JSON.parse(localStorage.getItem('users') || '{}');
+                
+                if (users[username]) {
+                    alert('❌ Такой пользователь уже существует!');
+                    return;
+                }
+
+                users[username] = {
+                    password: password,
+                    data: {
+                        completedQuests: [],
+                        tomatoCount: 0,
+                        ownedItems: [1, 5],
+                        currentOutfit: { top: null, bottom: null }
+                    }
+                };
+
+                localStorage.setItem('users', JSON.stringify(users));
+                alert('✅ Регистрация успешна!');
+                loginUser(username, users[username].data);
+            }
+        }
+
+        function loginUser(username, userData) {
+            currentUser = username;
+            completedQuests = new Set(userData.completedQuests || []);
+            tomatoCount = userData.tomatoCount || 0;
+            ownedItems = new Set(userData.ownedItems || [1, 5]);
+            currentOutfit = userData.currentOutfit || { top: null, bottom: null };
+            sessionStartTime = Date.now(); // Сброс времени сессии при входе
+            todayTomatoSpent = 0; // Сброс счётчика трат
+            
+            // Миграция версии 2.1 - сброс старого Telegram контроля
+            const storedVersion = localStorage.getItem('appVersion');
+            if (storedVersion !== APP_VERSION && userData.parentalTelegramId) {
+                // Очистить старые параметры родительского контроля
+                userData.parentalControlEnabled = false;
+                userData.parentalEmail = null;
+                userData.parentalPin = null;
+                delete userData.parentalTelegramId;
+            }
+            
+            parentalControlEnabled = userData.parentalControlEnabled || false;
+            parentalEmail = userData.parentalEmail || null;
+            parentalPin = userData.parentalPin || null;
+            
+            // Загруженние ограничений родительского контроля
+            dailyTimeLimit = userData.dailyTimeLimit || 0;
+            dailyTomatoLimit = userData.dailyTomatoLimit || 0;
+            blockHardQuests = userData.blockHardQuests || false;
+
+            localStorage.setItem('currentUser', username);
+            
+            document.getElementById('auth-modal').classList.add('hidden');
+            document.getElementById('user-display').textContent = username;
+            document.getElementById('logout-btn').style.display = 'block';
+            document.getElementById('stat-name').textContent = username;
+
+            // Обновляем UI родительского контроля
+            if (parentalControlEnabled) {
+                document.getElementById('parental-control-check').checked = true;
+                document.getElementById('parental-control-panel').style.display = 'flex';
+                document.getElementById('display-pin').textContent = parentalPin || '****';
+                
+                // Обновляем поля настроек ограничений
+                document.getElementById('daily-time-limit').value = dailyTimeLimit || '';
+                document.getElementById('daily-tomato-limit').value = dailyTomatoLimit || '';
+                document.getElementById('block-hard-quests').checked = blockHardQuests;
+            } else {
+                document.getElementById('parental-control-check').checked = false;
+                document.getElementById('parental-control-panel').style.display = 'none';
+            }
+
+            // Загружаем историю активности
+            activityLog = JSON.parse(localStorage.getItem('parentalLogs') || '[]');
+
+            updateStats();
+            updateOutfitDisplay();
+            switchSection('profile');
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            location.reload();
+        }
+
+        function saveUserData() {
+            if (!currentUser) return;
+            const users = JSON.parse(localStorage.getItem('users') || '{}');
+            users[currentUser].data = {
+                completedQuests: Array.from(completedQuests),
+                tomatoCount: tomatoCount,
+                ownedItems: Array.from(ownedItems),
+                currentOutfit: currentOutfit,
+                parentalControlEnabled: parentalControlEnabled,
+                parentalEmail: parentalEmail,
+                parentalPin: parentalPin,
+                dailyTimeLimit: dailyTimeLimit,
+                dailyTomatoLimit: dailyTomatoLimit,
+                blockHardQuests: blockHardQuests
+            };
+            localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        function checkAuth() {
+            // Установить версию приложения при первом использовании
+            if (!localStorage.getItem('appVersion')) {
+                localStorage.setItem('appVersion', APP_VERSION);
+            }
+            
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                const users = JSON.parse(localStorage.getItem('users') || '{}');
+                if (users[savedUser]) {
+                    loginUser(savedUser, users[savedUser].data);
+                    return;
+                }
+            }
+            document.getElementById('auth-modal').classList.remove('hidden');
+            toggleAuthMode();
+        }
+
+        // События
+        document.addEventListener('change', updateProgressBar);
+        document.addEventListener('DOMContentLoaded', checkAuth);
+    </script>
+</body>
+</html>
